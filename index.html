@@ -37,7 +37,6 @@
       background: var(--bg);
       color: var(--text);
       padding: 24px 16px 72px;
-      transition: background 0.2s ease, color 0.2s ease;
     }
 
     .container { max-width: 980px; margin: 0 auto; }
@@ -51,13 +50,7 @@
       margin-bottom: 18px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     h1 { margin: 0; font-size: 1.95rem; letter-spacing: 2px; }
 
     .currency-select {
@@ -67,7 +60,6 @@
       padding: 7px 11px;
       border-radius: 10px;
       font-weight: 700;
-      cursor: pointer;
     }
 
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -81,10 +73,8 @@
       cursor: pointer;
       font-size: 0.9rem;
       font-weight: 600;
-      transition: 0.15s ease;
     }
 
-    button:hover { transform: translateY(-1px); filter: brightness(0.97); }
     button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
     button.danger { color: var(--danger); border-color: rgba(220, 38, 38, 0.35); background: rgba(220, 38, 38, 0.08); }
     button.success { background: var(--success); color: #fff; border-color: var(--success); }
@@ -105,38 +95,8 @@
     }
 
     .box { border-right: 6px solid var(--primary); padding: 16px; }
-
-    .box-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .editable-title {
-      font-weight: 700;
-      font-size: 1rem;
-      border: 1px dashed transparent;
-      border-radius: 8px;
-      padding: 4px 8px;
-      min-width: 110px;
-    }
-
-    .editable-title:focus {
-      outline: none;
-      border-color: var(--primary);
-      background: var(--soft);
-    }
-
-    input[type="color"] {
-      width: 34px;
-      height: 34px;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      padding: 0;
-    }
+    .box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .editable-title { font-weight: 700; font-size: 1rem; padding: 4px 8px; min-width: 110px; }
 
     .emoji-input {
       width: 52px;
@@ -149,18 +109,7 @@
       color: var(--text);
     }
 
-    /* حقول أرقام فقط بدون أسهم فوق وتحت */
-    .num-only {
-      font-variant-numeric: tabular-nums;
-      direction: ltr;
-      text-align: left;
-      -moz-appearance: textfield;
-    }
-    .num-only::-webkit-outer-spin-button,
-    .num-only::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
+    .num-only { font-variant-numeric: tabular-nums; direction: ltr; text-align: left; }
 
     .amount-input {
       width: 100%;
@@ -193,28 +142,9 @@
       box-shadow: var(--shadow);
     }
 
-    .meter-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .meter-track {
-      height: 10px;
-      border-radius: 999px;
-      background: var(--soft);
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--success);
-      transition: width 0.25s ease, background 0.25s ease;
-    }
+    .meter-head { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; }
+    .meter-track { height: 10px; border-radius: 999px; background: var(--soft); overflow: hidden; border: 1px solid var(--border); }
+    .meter-fill { height: 100%; width: 0%; background: var(--success); }
 
     .toolbar {
       padding: 12px 14px;
@@ -236,12 +166,7 @@
       font-size: 0.92rem;
     }
 
-    .category-card {
-      border-right: 7px solid var(--primary);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
+    .category-card { border-right: 7px solid var(--primary); padding: 16px; margin-bottom: 16px; }
     .category-head {
       display: flex;
       flex-wrap: wrap;
@@ -253,19 +178,9 @@
       margin-bottom: 12px;
     }
 
-    .category-card.collapsed .category-head { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
     .category-card.collapsed .sub-list { display: none; }
-
     .category-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-
-    .category-total {
-      font-weight: 800;
-      font-size: 0.98rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--soft);
-    }
-
+    .category-total { font-weight: 800; font-size: 0.98rem; padding: 6px 12px; border-radius: 999px; background: var(--soft); }
     .sub-list { display: flex; flex-direction: column; gap: 8px; }
 
     .sub-row {
@@ -294,22 +209,17 @@
       position: fixed;
       bottom: 20px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      transform: translateX(-50%);
       background: #0f172a;
       color: #fff;
       padding: 10px 16px;
       border-radius: 12px;
       font-size: 0.9rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: 0.25s ease;
+      display: none;
       z-index: 999;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
-    .toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .toast.show { display: flex; align-items: center; gap: 10px; }
 
     .modal-backdrop {
       position: fixed;
@@ -329,29 +239,21 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      max-width: 480px;
+      max-width: 820px;
       width: 100%;
+      max-height: 86vh;
+      overflow: auto;
       padding: 20px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
     }
 
-    .modal h3 { margin: 0 0 8px; }
-    .modal p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
-    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-top: 10px; }
+    table.review-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table.review-table th, table.review-table td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: right; white-space: nowrap; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 
     @media (max-width: 650px) {
       .sub-row { grid-template-columns: 1fr 1fr; }
       .sub-name { grid-column: span 2; }
-    }
-
-    @media print {
-      body { background: #fff; color: #000; padding: 0; }
-      .header-actions, .toolbar, .modal-backdrop, .toast,
-      .category-head button, .sub-row button, input[type="color"], .currency-select {
-        display: none !important;
-      }
-      .box, .category-card, .summary-card, .meter-wrap { box-shadow: none; break-inside: avoid; }
-      .category-card.collapsed .sub-list { display: flex; }
     }
   </style>
 </head>
@@ -360,7 +262,7 @@
     <header class="app-header">
       <div class="brand">
         <h1>مـصـاريـف</h1>
-        <select class="currency-select" id="currencySelect" onchange="changeCurrency(this.value)" title="العملة">
+        <select class="currency-select" id="currencySelect" onchange="changeCurrency(this.value)">
           <option value="ر.س">ر.س</option>
           <option value="د.إ">د.إ</option>
           <option value="ر.ق">ر.ق</option>
@@ -371,30 +273,21 @@
       </div>
       <div class="header-actions">
         <button class="primary" onclick="addCategory()">+ بند رئيسي جديد</button>
-        <button onclick="toggleTheme()" id="themeBtn">🌙 ليلي</button>
-        <button onclick="shareSummary()">مشاركة</button>
-        <button onclick="exportPDF()">حفظ PDF</button>
-        <button class="success" onclick="exportExcel()">حفظ Excel</button>
-        <button onclick="openBackupModal()">نسخة احتياطية</button>
+        <button onclick="toggleTheme()" id="themeBtn">ليلي</button>
+        <button class="success" onclick="triggerExcelUpload()">رفع Excel للمراجعة</button>
+        <button onclick="exportExcel()">تحميل Excel (CSV)</button>
         <button class="danger" onclick="resetData()">إعادة ضبط</button>
       </div>
     </header>
 
+    <input type="file" id="excelUploadInput" accept=".csv,.xls,.xlsx,.htm,.html" style="display:none" onchange="handleExcelUpload(event)" />
+
     <section class="income-grid" id="incomeSection"></section>
 
     <section class="summary">
-      <div class="summary-card">
-        <span>إجمالي الدخل</span>
-        <strong id="totalIncome" style="color: var(--success);">0</strong>
-      </div>
-      <div class="summary-card">
-        <span>إجمالي المصاريف</span>
-        <strong id="totalExpenses" style="color: var(--danger);">0</strong>
-      </div>
-      <div class="summary-card">
-        <span>المتبقي من الميزانية</span>
-        <strong id="remainingBudget">0</strong>
-      </div>
+      <div class="summary-card"><span>إجمالي الدخل</span><strong id="totalIncome" style="color:var(--success)">0</strong></div>
+      <div class="summary-card"><span>إجمالي المصاريف</span><strong id="totalExpenses" style="color:var(--danger)">0</strong></div>
+      <div class="summary-card"><span>المتبقي</span><strong id="remainingBudget">0</strong></div>
     </section>
 
     <section class="meter-wrap">
@@ -402,14 +295,12 @@
         <span id="meterLabel">نسبة الصرف من الدخل: 0%</span>
         <span id="meterStatus">ضمن الميزانية</span>
       </div>
-      <div class="meter-track">
-        <div class="meter-fill" id="meterFill"></div>
-      </div>
+      <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
     </section>
 
     <div class="toolbar">
-      <input class="search-input" id="searchInput" type="search" placeholder="ابحث عن بند فرعي أو إيموجي..." oninput="renderCategories()" />
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <input class="search-input" id="searchInput" type="search" placeholder="ابحث عن بند فرعي..." oninput="renderCategories()" />
+      <div style="display:flex; gap:8px;">
         <button class="small" onclick="setAllCollapsed(false)">فتح الكل</button>
         <button class="small" onclick="setAllCollapsed(true)">طي الكل</button>
       </div>
@@ -418,30 +309,22 @@
     <section id="categoriesContainer"></section>
   </div>
 
-  <div class="modal-backdrop" id="backupModal" onclick="if(event.target===this) closeBackupModal()">
+  <div class="modal-backdrop" id="reviewModal" onclick="if(event.target===this) closeReviewModal()">
     <div class="modal">
-      <h3>النسخ الاحتياطي (iCloud Drive / Google Drive)</h3>
-      <p>
-        احفظ نسخة <strong>JSON</strong> ثم انقلها إلى <strong>iCloud Drive</strong> أو <strong>Google Drive</strong>، أو استعد نسخة محفوظة سابقًا.
-      </p>
+      <h3 id="reviewTitle">مراجعة الملف</h3>
+      <p id="reviewSubtitle"></p>
+      <div class="table-wrap"><table class="review-table" id="reviewTable"></table></div>
       <div class="modal-actions">
-        <button class="primary" onclick="downloadBackup('icloud')">حفظ نسخة لـ iCloud</button>
-        <button class="success" onclick="downloadBackup('gdrive')">حفظ نسخة لـ Google Drive</button>
-        <button onclick="triggerRestore()">استعادة نسخة JSON</button>
-        <button onclick="closeBackupModal()">إغلاق</button>
+        <button class="primary" onclick="applyImportedRowsToBudget()">اعتماد وتحديث الصفحة</button>
+        <button onclick="closeReviewModal()">إغلاق</button>
       </div>
-      <input type="file" id="restoreInput" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)" />
     </div>
   </div>
 
-  <div class="toast" id="toast">
-    <span id="toastText"></span>
-    <button class="small" id="toastUndoBtn" style="display:none;" onclick="undoLastChange()">تراجع</button>
-  </div>
+  <div class="toast" id="toast"><span id="toastText"></span></div>
 
   <script>
     const STORAGE_KEY = "masareef_budget_v2";
-
     const defaultState = {
       currency: "ر.س",
       dark: false,
@@ -451,43 +334,23 @@
       ],
       categories: [
         {
-          id: uid(),
-          title: "السكن والفواتير",
-          color: "#2563eb",
-          emoji: "🏠",
-          collapsed: false,
-          items: [
-            { id: uid(), name: "الإيجار", amount: 0, color: "#3b82f6", emoji: "🔑" },
-            { id: uid(), name: "الكهرباء والماء", amount: 0, color: "#60a5fa", emoji: "💡" }
-          ]
-        },
-        {
-          id: uid(),
-          title: "الغذاء والمقاضي",
-          color: "#ea580c",
-          emoji: "🛒",
-          collapsed: false,
-          items: [
-            { id: uid(), name: "سوبرماركت", amount: 0, color: "#f97316", emoji: "🥦" }
-          ]
+          id: uid(), title: "السكن والفواتير", color: "#2563eb", emoji: "🏠", collapsed: false,
+          items: [{ id: uid(), name: "الإيجار", amount: 0, color: "#3b82f6", emoji: "🔑" }]
         }
       ]
     };
 
     let state = loadState();
-    let previousSnapshot = null;
+    let pendingImportedRows = [];
 
-    function uid() {
-      return Math.random().toString(36).slice(2, 9);
-    }
+    function uid() { return Math.random().toString(36).slice(2, 9); }
+    function cloneDefault() { return JSON.parse(JSON.stringify(defaultState)); }
 
     function loadState() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        return saved ? { ...structuredClone(defaultState), ...JSON.parse(saved) } : structuredClone(defaultState);
-      } catch {
-        return structuredClone(defaultState);
-      }
+        const s = localStorage.getItem(STORAGE_KEY);
+        return s ? { ...cloneDefault(), ...JSON.parse(s) } : cloneDefault();
+      } catch { return cloneDefault(); }
     }
 
     function saveState() {
@@ -495,391 +358,210 @@
       updateSummary();
     }
 
-    function snapshotForUndo(msg) {
-      previousSnapshot = JSON.stringify(state);
-      showToast(msg, true);
-    }
-
-    function undoLastChange() {
-      if (!previousSnapshot) return;
-      state = JSON.parse(previousSnapshot);
-      previousSnapshot = null;
-      saveState();
-      applyTheme();
-      render();
-      showToast("تم التراجع عن آخر إجراء");
-    }
-
-    function sanitizeDecimalInput(el) {
-      let val = el.value.replace(/[^\d.]/g, "");
-      const parts = val.split(".");
-      if (parts.length > 2) val = parts[0] + "." + parts.slice(1).join("");
-      if (el.value !== val) el.value = val;
-      return val === "" ? 0 : parseFloat(val) || 0;
-    }
-
-    function handleNumericKeydown(e) {
-      const allowed = ["Backspace", "Delete", "Tab", "Escape", "Enter", "ArrowLeft", "ArrowRight", "Home", "End"];
-      if (allowed.includes(e.key) || e.ctrlKey || e.metaKey) return;
-      if (e.key === "." && !e.currentTarget.value.includes(".")) return;
-      if (!/^\d$/.test(e.key)) e.preventDefault();
-    }
-
-    function formatNum(num) {
-      return `${Number(num || 0).toLocaleString("ar-SA", { maximumFractionDigits: 2 })} ${state.currency}`;
-    }
-
-    function showToast(msg, canUndo = false) {
+    function showToast(msg) {
       const el = document.getElementById("toast");
       document.getElementById("toastText").textContent = msg;
-      document.getElementById("toastUndoBtn").style.display = canUndo ? "inline-block" : "none";
       el.classList.add("show");
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), canUndo ? 4500 : 2600);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 3000);
     }
 
+    function toggleTheme() { state.dark = !state.dark; saveState(); applyTheme(); }
+    function changeCurrency(val) { state.currency = val; saveState(); renderCategories(); }
     function applyTheme() {
       document.body.classList.toggle("dark", !!state.dark);
-      document.getElementById("themeBtn").textContent = state.dark ? "☀️ نهاري" : "🌙 ليلي";
-      document.getElementById("currencySelect").value = state.currency || "ر.س";
+      document.getElementById("themeBtn").textContent = state.dark ? "نهاري" : "ليلي";
+      document.getElementById("currencySelect").value = state.currency;
     }
 
-    function toggleTheme() {
-      state.dark = !state.dark;
-      saveState();
-      applyTheme();
-    }
-
-    function changeCurrency(val) {
-      state.currency = val;
-      saveState();
-      renderCategories();
-    }
+    function formatNum(n) { return `${Number(n || 0).toLocaleString("ar-SA")} ${state.currency}`; }
 
     function getTotals() {
       const totalIncome = state.incomes.reduce((s, i) => s + (Number(i.amount) || 0), 0);
-      const totalExpenses = state.categories.reduce(
-        (s, c) => s + c.items.reduce((cs, it) => cs + (Number(it.amount) || 0), 0),
-        0
-      );
+      const totalExpenses = state.categories.reduce((s, c) => s + c.items.reduce((cs, it) => cs + (Number(it.amount) || 0), 0), 0);
       return { totalIncome, totalExpenses, remaining: totalIncome - totalExpenses };
     }
 
-    function render() {
-      applyTheme();
-      renderIncomes();
-      renderCategories();
-      updateSummary();
-    }
+    function render() { applyTheme(); renderIncomes(); renderCategories(); updateSummary(); }
 
     function renderIncomes() {
       const wrap = document.getElementById("incomeSection");
       wrap.innerHTML = "";
-
       state.incomes.forEach((inc) => {
         const box = document.createElement("div");
         box.className = "box";
         box.style.borderRightColor = inc.color;
-
         box.innerHTML = `
           <div class="box-top">
-            <div style="display:flex; align-items:center; gap:6px;">
-              <input class="emoji-input" value="${escapeAttr(inc.emoji)}" title="إيموجي"
-                onchange="updateIncome('${inc.id}', 'emoji', this.value)" />
-              <div class="editable-title" contenteditable="true"
-                onblur="updateIncome('${inc.id}', 'title', this.textContent.trim())">${escapeHtml(inc.title)}</div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <input class="emoji-input" value="${esc(inc.emoji)}" onchange="updateIncome('${inc.id}','emoji',this.value)" />
+              <div class="editable-title" contenteditable="true" onblur="updateIncome('${inc.id}','title',this.textContent.trim())">${esc(inc.title)}</div>
             </div>
-            <input type="color" value="${inc.color}" title="تغيير اللون"
-              oninput="updateIncome('${inc.id}', 'color', this.value)" />
+            <input type="color" value="${inc.color}" oninput="updateIncome('${inc.id}','color',this.value)" />
           </div>
-          <input class="amount-input num-only" type="text" inputmode="decimal" autocomplete="off"
-            value="${inc.amount || ""}" placeholder="0"
-            onkeydown="handleNumericKeydown(event)"
-            oninput="updateIncome('${inc.id}', 'amount', sanitizeDecimalInput(this))" />
-        `;
+          <input class="amount-input num-only" type="text" inputmode="decimal" value="${inc.amount || ""}" placeholder="0"
+            oninput="updateIncome('${inc.id}','amount',parseFloat(this.value.replace(/[^\\d.]/g,''))||0)" />`;
         wrap.appendChild(box);
       });
     }
 
     function renderCategories() {
       const container = document.getElementById("categoriesContainer");
-      const query = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
       container.innerHTML = "";
-
       state.categories.forEach((cat) => {
-        const catTotal = cat.items.reduce((sum, it) => sum + (Number(it.amount) || 0), 0);
-        const filteredItems = query
-          ? cat.items.filter((it) => `${it.name} ${it.emoji}`.toLowerCase().includes(query))
-          : cat.items;
-
-        if (query && !`${cat.title} ${cat.emoji}`.toLowerCase().includes(query) && filteredItems.length === 0) {
-          return;
-        }
-
+        const total = cat.items.reduce((s, i) => s + (Number(i.amount) || 0), 0);
+        const items = q ? cat.items.filter((i) => `${i.name} ${i.emoji}`.toLowerCase().includes(q)) : cat.items;
+        if (q && !cat.title.toLowerCase().includes(q) && !items.length) return;
         const card = document.createElement("div");
         card.className = `category-card ${cat.collapsed ? "collapsed" : ""}`;
         card.style.borderRightColor = cat.color;
-
-        const head = document.createElement("div");
-        head.className = "category-head";
-        head.innerHTML = `
-          <div class="category-left">
-            <button class="small" onclick="toggleCollapse('${cat.id}')" title="طي / نشر">${cat.collapsed ? "◀" : "▼"}</button>
-            <input class="emoji-input" value="${escapeAttr(cat.emoji)}" title="إيموجي البند الرئيسي"
-              onchange="updateCategory('${cat.id}', 'emoji', this.value)" />
-            <div class="editable-title" contenteditable="true"
-              onblur="updateCategory('${cat.id}', 'title', this.textContent.trim())">${escapeHtml(cat.title)}</div>
-            <input type="color" value="${cat.color}" title="لون البند الرئيسي"
-              oninput="updateCategory('${cat.id}', 'color', this.value)" />
+        card.innerHTML = `
+          <div class="category-head">
+            <div class="category-left">
+              <button class="small" onclick="toggleCollapse('${cat.id}')">${cat.collapsed ? "◀" : "▼"}</button>
+              <input class="emoji-input" value="${esc(cat.emoji)}" onchange="updateCategory('${cat.id}','emoji',this.value)" />
+              <div class="editable-title" contenteditable="true" onblur="updateCategory('${cat.id}','title',this.textContent.trim())">${esc(cat.title)}</div>
+              <input type="color" value="${cat.color}" oninput="updateCategory('${cat.id}','color',this.value)" />
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="category-total" style="color:${cat.color}">المجموع: ${formatNum(total)}</span>
+              <button class="small primary" onclick="addSubItem('${cat.id}')">+ بند فرعي</button>
+              <button class="small danger" onclick="deleteCategory('${cat.id}')">حذف</button>
+            </div>
           </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="category-total" style="color:${cat.color};">المجموع: ${formatNum(catTotal)}</span>
-            <button class="small primary" onclick="addSubItem('${cat.id}')">+ بند فرعي</button>
-            <button class="small danger" onclick="deleteCategory('${cat.id}')">حذف</button>
-          </div>
-        `;
-
-        const list = document.createElement("div");
-        list.className = "sub-list";
-
-        filteredItems.forEach((item) => {
-          const row = document.createElement("div");
-          row.className = "sub-row";
-          row.style.borderRightColor = item.color;
-
-          row.innerHTML = `
-            <input class="emoji-input" value="${escapeAttr(item.emoji)}" title="إيموجي المصروف"
-              onchange="updateSubItem('${cat.id}', '${item.id}', 'emoji', this.value)" />
-            <input type="color" value="${item.color}" title="لون البند الفرعي"
-              oninput="updateSubItem('${cat.id}', '${item.id}', 'color', this.value)" />
-            <input class="sub-name" type="text" placeholder="اسم البند الفرعي" value="${escapeAttr(item.name)}"
-              oninput="updateSubItem('${cat.id}', '${item.id}', 'name', this.value)" />
-            <input class="sub-amount num-only" type="text" inputmode="decimal" autocomplete="off"
-              placeholder="0" value="${item.amount || ""}"
-              onkeydown="handleNumericKeydown(event)"
-              oninput="updateSubItem('${cat.id}', '${item.id}', 'amount', sanitizeDecimalInput(this))" />
-            <button class="small danger" onclick="deleteSubItem('${cat.id}', '${item.id}')">✕</button>
-          `;
-          list.appendChild(row);
-        });
-
-        card.appendChild(head);
-        card.appendChild(list);
+          <div class="sub-list">
+            ${items.map((it) => `
+              <div class="sub-row" style="border-right-color:${it.color}">
+                <input class="emoji-input" value="${esc(it.emoji)}" onchange="updateSubItem('${cat.id}','${it.id}','emoji',this.value)" />
+                <input type="color" value="${it.color}" oninput="updateSubItem('${cat.id}','${it.id}','color',this.value)" />
+                <input class="sub-name" type="text" value="${esc(it.name)}" oninput="updateSubItem('${cat.id}','${it.id}','name',this.value)" />
+                <input class="sub-amount num-only" type="text" inputmode="decimal" value="${it.amount || ""}" placeholder="0"
+                  oninput="updateSubItem('${cat.id}','${it.id}','amount',parseFloat(this.value.replace(/[^\\d.]/g,''))||0)" />
+                <button class="small danger" onclick="deleteSubItem('${cat.id}','${it.id}')">✕</button>
+              </div>`).join("")}
+          </div>`;
         container.appendChild(card);
       });
     }
 
-    function toggleCollapse(catId) {
-      const cat = state.categories.find((c) => c.id === catId);
-      if (!cat) return;
-      cat.collapsed = !cat.collapsed;
-      saveState();
-      renderCategories();
-    }
-
-    function setAllCollapsed(val) {
-      state.categories.forEach((c) => (c.collapsed = val));
-      saveState();
-      renderCategories();
-    }
-
-    function updateIncome(id, field, value) {
-      const inc = state.incomes.find((i) => i.id === id);
-      if (!inc) return;
-      inc[field] = value;
-      saveState();
-      if (field === "color") renderIncomes();
-    }
-
-    function addCategory() {
-      state.categories.push({
-        id: uid(),
-        title: "بند رئيسي جديد",
-        color: "#7c3aed",
-        emoji: "📌",
-        collapsed: false,
-        items: [{ id: uid(), name: "بند فرعي", amount: 0, color: "#8b5cf6", emoji: "🧾" }]
-      });
-      saveState();
-      renderCategories();
-    }
-
-    function updateCategory(catId, field, value) {
-      const cat = state.categories.find((c) => c.id === catId);
-      if (!cat) return;
-      cat[field] = value;
-      saveState();
-      if (field === "color") renderCategories();
-    }
-
-    function deleteCategory(catId) {
-      snapshotForUndo("تم حذف البند الرئيسي");
-      state.categories = state.categories.filter((c) => c.id !== catId);
-      saveState();
-      renderCategories();
-    }
-
-    function addSubItem(catId) {
-      const cat = state.categories.find((c) => c.id === catId);
-      if (!cat) return;
-      cat.collapsed = false;
-      cat.items.push({ id: uid(), name: "بند فرعي جديد", amount: 0, color: cat.color, emoji: "🔹" });
-      saveState();
-      renderCategories();
-    }
-
-    function updateSubItem(catId, itemId, field, value) {
-      const cat = state.categories.find((c) => c.id === catId);
-      if (!cat) return;
-      const item = cat.items.find((i) => i.id === itemId);
-      if (!item) return;
-      item[field] = value;
-      saveState();
-      if (field === "color") renderCategories();
-    }
-
-    function deleteSubItem(catId, itemId) {
-      snapshotForUndo("تم حذف البند الفرعي");
-      const cat = state.categories.find((c) => c.id === catId);
-      if (!cat) return;
-      cat.items = cat.items.filter((i) => i.id !== itemId);
-      saveState();
-      renderCategories();
-    }
+    function updateIncome(id, f, v) { const x = state.incomes.find((i) => i.id === id); if (x) { x[f] = v; saveState(); if (f === "color") renderIncomes(); } }
+    function addCategory() { state.categories.push({ id: uid(), title: "بند رئيسي جديد", color: "#7c3aed", emoji: "📌", collapsed: false, items: [{ id: uid(), name: "بند فرعي", amount: 0, color: "#8b5cf6", emoji: "🧾" }] }); saveState(); renderCategories(); }
+    function updateCategory(id, f, v) { const c = state.categories.find((x) => x.id === id); if (c) { c[f] = v; saveState(); if (f === "color") renderCategories(); } }
+    function deleteCategory(id) { state.categories = state.categories.filter((c) => c.id !== id); saveState(); renderCategories(); }
+    function toggleCollapse(id) { const c = state.categories.find((x) => x.id === id); if (c) { c.collapsed = !c.collapsed; saveState(); renderCategories(); } }
+    function setAllCollapsed(v) { state.categories.forEach((c) => (c.collapsed = v)); saveState(); renderCategories(); }
+    function addSubItem(id) { const c = state.categories.find((x) => x.id === id); if (c) { c.collapsed = false; c.items.push({ id: uid(), name: "بند فرعي جديد", amount: 0, color: c.color, emoji: "🔹" }); saveState(); renderCategories(); } }
+    function updateSubItem(cid, iid, f, v) { const c = state.categories.find((x) => x.id === cid); const i = c?.items.find((x) => x.id === iid); if (i) { i[f] = v; saveState(); if (f === "color") renderCategories(); } }
+    function deleteSubItem(cid, iid) { const c = state.categories.find((x) => x.id === cid); if (c) { c.items = c.items.filter((x) => x.id !== iid); saveState(); renderCategories(); } }
 
     function updateSummary() {
       const { totalIncome, totalExpenses, remaining } = getTotals();
       document.getElementById("totalIncome").textContent = formatNum(totalIncome);
       document.getElementById("totalExpenses").textContent = formatNum(totalExpenses);
-
-      const remEl = document.getElementById("remainingBudget");
-      remEl.textContent = formatNum(remaining);
-      remEl.style.color = remaining >= 0 ? "var(--success)" : "var(--danger)";
-
+      const rem = document.getElementById("remainingBudget");
+      rem.textContent = formatNum(remaining);
+      rem.style.color = remaining >= 0 ? "var(--success)" : "var(--danger)";
       const ratio = totalIncome > 0 ? (totalExpenses / totalIncome) * 100 : 0;
       const fill = document.getElementById("meterFill");
       fill.style.width = `${Math.min(ratio, 100)}%`;
       fill.style.background = ratio > 100 ? "var(--danger)" : ratio >= 80 ? "#f59e0b" : "var(--success)";
-
       document.getElementById("meterLabel").textContent = `نسبة الصرف من الدخل: ${ratio.toFixed(1)}%`;
-      document.getElementById("meterStatus").textContent =
-        totalIncome === 0 ? "أدخل الدخل لحساب النسبة" : ratio > 100 ? "⚠️ تجاوزت الميزانية" : "ضمن الميزانية";
+      document.getElementById("meterStatus").textContent = totalIncome === 0 ? "أدخل الدخل" : ratio > 100 ? "تجاوزت الميزانية" : "ضمن الميزانية";
     }
 
-    function buildShareText() {
-      const { totalIncome, totalExpenses, remaining } = getTotals();
-      const lines = [
-        "📊 ملخص مصاريفي",
-        `إجمالي الدخل: ${formatNum(totalIncome)}`,
-        `إجمالي المصاريف: ${formatNum(totalExpenses)}`,
-        `المتبقي: ${formatNum(remaining)}`,
-        ""
-      ];
-      state.categories.forEach((cat) => {
-        const total = cat.items.reduce((s, i) => s + (Number(i.amount) || 0), 0);
-        lines.push(`${cat.emoji || ""} ${cat.title}: ${formatNum(total)}`);
-        cat.items.forEach((it) => lines.push(`  - ${it.emoji || ""} ${it.name}: ${formatNum(it.amount)}`));
-      });
-      return lines.join("\n");
+    function triggerExcelUpload() { document.getElementById("excelUploadInput").click(); }
+
+    async function handleExcelUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+
+      if (ext === "xlsx") {
+        showToast("ملفات .xlsx تحتاج حفظها كـ CSV من Excel لفتحها بدون إنترنت");
+        e.target.value = "";
+        return;
+      }
+
+      const text = await file.text();
+      const rows = (ext === "htm" || ext === "html" || text.includes("<table"))
+        ? Array.from(new DOMParser().parseFromString(text, "text/html").querySelectorAll("tr"))
+            .map((tr) => Array.from(tr.querySelectorAll("th,td")).map((td) => td.textContent.trim()))
+        : parseCSV(text);
+
+      pendingImportedRows = rows.filter((r) => r.some((c) => String(c || "").trim() !== ""));
+      if (!pendingImportedRows.length) { showToast("لم يتم العثور على بيانات"); e.target.value = ""; return; }
+
+      document.getElementById("reviewTitle").textContent = `مراجعة: ${file.name}`;
+      document.getElementById("reviewSubtitle").textContent = "معاينة الصفوف المستخرجة من الملف.";
+      const cols = Math.max(...pendingImportedRows.map((r) => r.length));
+      document.getElementById("reviewTable").innerHTML = pendingImportedRows.slice(0, 120).map((r, i) => {
+        const tag = i === 0 ? "th" : "td";
+        return `<tr>${Array.from({ length: cols }, (_, c) => `<${tag}>${esc(r[c] ?? "")}</${tag}>`).join("")}</tr>`;
+      }).join("");
+      document.getElementById("reviewModal").classList.add("open");
+      e.target.value = "";
     }
 
-    async function shareSummary() {
-      const text = buildShareText();
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "مـصـاريـف", text });
-          showToast("تمت المشاركة بنجاح");
-          return;
-        } catch (err) {
-          if (err?.name === "AbortError") return;
+    function parseCSV(text) {
+      const clean = text.replace(/^\uFEFF/, "");
+      const sep = clean.split("\n")[0]?.includes(";") ? ";" : ",";
+      return clean.split(/\r?\n/).map((line) => {
+        const out = []; let cur = ""; let q = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
+          else if (ch === sep && !q) { out.push(cur.trim()); cur = ""; }
+          else cur += ch;
         }
-      }
-      try {
-        await navigator.clipboard.writeText(text);
-        showToast("تم نسخ الملخص إلى الحافظة");
-      } catch {
-        showToast("تعذرت المشاركة في هذا المتصفح");
-      }
+        out.push(cur.trim());
+        return out;
+      });
     }
 
-    function exportPDF() { window.print(); }
+    function closeReviewModal() { document.getElementById("reviewModal").classList.remove("open"); }
 
-    function csvEscape(val) { return `"${String(val ?? "").replace(/"/g, '""')}"`; }
+    function applyImportedRowsToBudget() {
+      const cats = new Map();
+      const incomes = [];
+      pendingImportedRows.forEach((r, idx) => {
+        if (idx === 0) return;
+        const type = String(r[0] || "").trim();
+        const mainCat = String(r[1] || "بنود مستوردة").trim();
+        const subName = String(r[2] || mainCat).trim();
+        const amount = parseFloat(String(r[3] ?? r[1] ?? 0).replace(/[^\d.-]/g, "")) || 0;
+        if (type.includes("دخل")) incomes.push({ id: uid(), title: mainCat, amount, color: "#16a34a", emoji: "💼" });
+        else if (type.includes("مصروف") || (!type && amount > 0)) {
+          if (!cats.has(mainCat)) cats.set(mainCat, { id: uid(), title: mainCat, color: "#2563eb", emoji: "📥", collapsed: false, items: [] });
+          cats.get(mainCat).items.push({ id: uid(), name: subName, amount, color: "#3b82f6", emoji: "🧾" });
+        }
+      });
+      if (incomes.length) state.incomes = incomes;
+      if (cats.size) state.categories = Array.from(cats.values());
+      saveState(); render(); closeReviewModal(); showToast("تم تحديث الصفحة");
+    }
 
     function exportExcel() {
       const { totalIncome, totalExpenses, remaining } = getTotals();
       const rows = [
         ["النوع", "البند الرئيسي", "البند الفرعي", "المبلغ", "العملة"],
-        ...state.incomes.map((inc) => ["دخل", inc.title, "", Number(inc.amount) || 0, state.currency]),
-        ...state.categories.flatMap((cat) =>
-          cat.items.map((it) => ["مصروف", cat.title, it.name, Number(it.amount) || 0, state.currency])
-        ),
+        ...state.incomes.map((i) => ["دخل", i.title, "", Number(i.amount) || 0, state.currency]),
+        ...state.categories.flatMap((c) => c.items.map((it) => ["مصروف", c.title, it.name, Number(it.amount) || 0, state.currency])),
         [],
         ["الملخص", "إجمالي الدخل", "", totalIncome, state.currency],
         ["الملخص", "إجمالي المصاريف", "", totalExpenses, state.currency],
         ["الملخص", "المتبقي", "", remaining, state.currency]
       ];
-      const csv = "\uFEFF" + rows.map((r) => r.map(csvEscape).join(",")).join("\n");
-      triggerDownload(new Blob([csv], { type: "text/csv;charset=utf-8;" }), `masareef-${new Date().toISOString().slice(0, 10)}.csv`);
-      showToast("تم حفظ ملف Excel (CSV)");
-    }
-
-    function openBackupModal() { document.getElementById("backupModal").classList.add("open"); }
-    function closeBackupModal() { document.getElementById("backupModal").classList.remove("open"); }
-
-    function downloadBackup(target) {
-      const payload = { app: "masareef", version: 2, target, exportedAt: new Date().toISOString(), data: state };
-      triggerDownload(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }), `masareef-backup-${target}-${new Date().toISOString().slice(0, 10)}.json`);
-      showToast(target === "icloud" ? "تم تنزيل النسخة؛ انقلها إلى iCloud Drive" : "تم تنزيل النسخة؛ ارفعها إلى Google Drive");
-    }
-
-    function triggerRestore() { document.getElementById("restoreInput").click(); }
-
-    function restoreBackup(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          const nextState = parsed?.data?.incomes ? parsed.data : parsed;
-          if (!Array.isArray(nextState.incomes) || !Array.isArray(nextState.categories)) throw new Error();
-          snapshotForUndo("تمت استعادة النسخة الاحتياطية");
-          state = { ...structuredClone(defaultState), ...nextState };
-          saveState();
-          render();
-          closeBackupModal();
-        } catch {
-          showToast("ملف النسخة الاحتياطية غير صالح");
-        } finally {
-          event.target.value = "";
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function triggerDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
+      const csv = "\uFEFF" + rows.map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
       const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = `masareef-${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("تم تحميل ملف CSV");
     }
 
-    function resetData() {
-      if (!confirm("هل تريد إعادة ضبط جميع البيانات؟")) return;
-      snapshotForUndo("تمت إعادة الضبط");
-      state = structuredClone(defaultState);
-      saveState();
-      render();
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-
-    function escapeAttr(str) { return escapeHtml(str).replace(/`/g, "&#96;"); }
+    function resetData() { if (!confirm("إعادة ضبط البيانات؟")) return; state = cloneDefault(); saveState(); render(); }
+    function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
 
     render();
   </script>
