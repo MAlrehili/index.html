@@ -88,16 +88,21 @@
     .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 
     .logo-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
       display: grid;
       place-items: center;
       color: #fff;
-      font-weight: 700;
-      font-size: 1.1rem;
-      box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.55);
+      box-shadow: 0 10px 22px -6px rgba(79, 70, 229, 0.55);
+      flex-shrink: 0;
+    }
+
+    .logo-mark svg {
+      width: 24px;
+      height: 24px;
+      display: block;
     }
 
     h1 {
@@ -206,7 +211,35 @@
       margin-bottom: 12px;
     }
 
-    .editable-title { font-weight: 700; font-size: 1rem; }
+    .cat-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .editable-title {
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 8px;
+      padding: 2px 6px;
+      margin-inline-start: -6px;
+      transition: background 0.15s ease;
+    }
+
+    .editable-title:hover { background: var(--primary-soft); }
+
+    .cat-edit-input {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 10px;
+      font-size: 0.95rem;
+      border-radius: 10px;
+    }
+
+    .cat-actions { display: flex; align-items: center; gap: 6px; }
 
     .toolbar-form {
       display: grid;
@@ -235,6 +268,16 @@
     .item-sub { color: var(--muted); font-size: 0.78rem; }
     .item-actions { display: flex; align-items: center; gap: 8px; }
 
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 18px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+      color: var(--muted);
+    }
+
     .muted { color: var(--muted); font-size: 0.88rem; }
   </style>
 </head>
@@ -242,7 +285,14 @@
   <div class="container">
     <header class="app-header">
       <div class="brand">
-        <div class="logo-mark">م</div>
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-1" />
+            <path d="M16 12h5v4h-5a2 2 0 0 1 0-4z" />
+            <path d="M7 9h5" />
+            <path d="M15 5l2-2 2 2" />
+          </svg>
+        </div>
         <h1>مـصـاريـف</h1>
         <select id="currencySelect" class="currency-select" aria-label="العملة">
           <option value="ر.س">ر.س</option>
@@ -304,18 +354,19 @@
     </div>
     <section class="charts-grid">
       <div class="chart-panel">
-        <div class="editable-title">الدخل مقابل المصاريف</div>
+        <div class="editable-title" style="cursor:default;">الدخل مقابل المصاريف</div>
         <div id="overviewChart" class="muted" style="margin-top:12px;">لا توجد بيانات كافية بعد.</div>
       </div>
       <div class="chart-panel">
-        <div class="editable-title">المصاريف حسب الفئة</div>
+        <div class="editable-title" style="cursor:default;">المصاريف حسب الفئة</div>
         <div id="categoryChart" class="muted" style="margin-top:12px;">لا توجد بيانات كافية بعد.</div>
       </div>
     </section>
   </div>
 
   <script>
-    const STORAGE_KEY = "masareef_state_v1";
+    const STORAGE_KEY = "masareef_state_v2";
+    const UNCATEGORIZED_ID = "__uncategorized__";
 
     const defaultState = () => ({
       currency: "ر.س",
@@ -323,14 +374,11 @@
       incomes: [
         { id: crypto.randomUUID(), title: "الراتب الأساسي", amount: 8000 }
       ],
-      categories: [
-        { id: "housing", name: "السكن والفواتير" },
-        { id: "food", name: "الطعام والبقالة" },
-        { id: "transport", name: "النقل والمواصلات" },
-        { id: "misc", name: "متفرقات" }
-      ],
+      categories: [],
       expenses: []
     });
+
+    let editingCategoryId = null;
 
     function loadState() {
       try {
@@ -341,7 +389,7 @@
           ...defaultState(),
           ...parsed,
           incomes: Array.isArray(parsed.incomes) ? parsed.incomes : defaultState().incomes,
-          categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : defaultState().categories,
+          categories: Array.isArray(parsed.categories) ? parsed.categories : [],
           expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
         };
       } catch {
@@ -365,6 +413,16 @@
       }[m]));
     }
 
+    function commitCategoryRename(catId, newName) {
+      const trimmed = String(newName || "").trim();
+      if (trimmed) {
+        const cat = state.categories.find((c) => c.id === catId);
+        if (cat) cat.name = trimmed;
+      }
+      editingCategoryId = null;
+      render();
+    }
+
     function render() {
       document.body.classList.toggle("dark", Boolean(state.dark));
       document.getElementById("themeBtn").textContent = state.dark ? "الوضع النهاري" : "الوضع الليلي";
@@ -384,7 +442,7 @@
       incomeGrid.innerHTML = state.incomes.map((inc) => `
         <div class="box">
           <div class="box-top">
-            <span class="editable-title">${escapeHtml(inc.title)}</span>
+            <span class="editable-title" style="cursor:default;">${escapeHtml(inc.title)}</span>
             <button class="small danger" data-del-income="${inc.id}">حذف</button>
           </div>
           <div class="value positive" style="font-size:1.25rem;font-weight:700;">${fmt(inc.amount)}</div>
@@ -392,43 +450,110 @@
       `).join("") || `<div class="muted">أضف مصدر دخل للبدء.</div>`;
 
       const catSelect = document.getElementById("expenseCategory");
-      catSelect.innerHTML = state.categories.map((c) =>
-        `<option value="${c.id}">${escapeHtml(c.name)}</option>`
-      ).join("");
+      const selectOptions = [
+        `<option value="${UNCATEGORIZED_ID}">بدون فئة</option>`,
+        ...state.categories.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`)
+      ];
+      catSelect.innerHTML = selectOptions.join("");
 
       const catsGrid = document.getElementById("categoriesGrid");
-      catsGrid.innerHTML = state.categories.map((cat) => {
-        const items = state.expenses.filter((e) => e.categoryId === cat.id);
-        const sum = items.reduce((s, e) => s + Number(e.amount || 0), 0);
-        return `
-          <div class="category-card">
-            <div class="cat-header">
-              <span class="editable-title">${escapeHtml(cat.name)}</span>
-              <strong>${fmt(sum)}</strong>
-            </div>
-            <div class="items-list">
-              ${items.map((item) => `
-                <div class="item-row">
-                  <div class="item-meta">
-                    <span class="item-title">${escapeHtml(item.title)}</span>
-                    <span class="item-sub">${escapeHtml(item.date || "")}</span>
-                  </div>
-                  <div class="item-actions">
-                    <strong>${fmt(item.amount)}</strong>
-                    <button class="small danger" data-del-expense="${item.id}">×</button>
-                  </div>
-                </div>
-              `).join("") || `<div class="muted">لا توجد مصاريف في هذه الفئة.</div>`}
-            </div>
+      const hasUncategorizedExpenses = state.expenses.some(
+        (e) => !e.categoryId || e.categoryId === UNCATEGORIZED_ID || !state.categories.some((c) => c.id === e.categoryId)
+      );
+
+      if (!state.categories.length && !hasUncategorizedExpenses) {
+        catsGrid.innerHTML = `
+          <div class="empty-state">
+            خانة الفئات فارغة حالياً. اضغط <strong>«+ فئة جديدة»</strong> لإضافة فئة قابلة للتحرير.
           </div>
         `;
-      }).join("");
+      } else {
+        const cards = state.categories.map((cat) => {
+          const items = state.expenses.filter((e) => e.categoryId === cat.id);
+          const sum = items.reduce((s, e) => s + Number(e.amount || 0), 0);
+          const isEditing = editingCategoryId === cat.id;
 
-      renderCharts(totalIncome, totalExpenses);
+          return `
+            <div class="category-card">
+              <div class="cat-header">
+                <div class="cat-title-wrap">
+                  ${isEditing
+                    ? `<input class="cat-edit-input" type="text" data-cat-input="${cat.id}" value="${escapeHtml(cat.name)}" aria-label="تعديل اسم الفئة" />`
+                    : `<span class="editable-title" data-edit-cat="${cat.id}" title="اضغط لتعديل الاسم">${escapeHtml(cat.name)}</span>`
+                  }
+                </div>
+                <div class="cat-actions">
+                  <strong>${fmt(sum)}</strong>
+                  ${isEditing
+                    ? `<button class="small success" data-save-cat="${cat.id}">حفظ</button>`
+                    : `<button class="small" data-edit-cat="${cat.id}">تعديل</button>`
+                  }
+                  <button class="small danger" data-del-cat="${cat.id}">حذف</button>
+                </div>
+              </div>
+              <div class="items-list">
+                ${items.map((item) => `
+                  <div class="item-row">
+                    <div class="item-meta">
+                      <span class="item-title">${escapeHtml(item.title)}</span>
+                      <span class="item-sub">${escapeHtml(item.date || "")}</span>
+                    </div>
+                    <div class="item-actions">
+                      <strong>${fmt(item.amount)}</strong>
+                      <button class="small danger" data-del-expense="${item.id}">×</button>
+                    </div>
+                  </div>
+                `).join("") || `<div class="muted">لا توجد مصاريف في هذه الفئة.</div>`}
+              </div>
+            </div>
+          `;
+        });
+
+        if (hasUncategorizedExpenses) {
+          const items = state.expenses.filter(
+            (e) => !e.categoryId || e.categoryId === UNCATEGORIZED_ID || !state.categories.some((c) => c.id === e.categoryId)
+          );
+          const sum = items.reduce((s, e) => s + Number(e.amount || 0), 0);
+          cards.push(`
+            <div class="category-card">
+              <div class="cat-header">
+                <span class="editable-title" style="cursor:default;">غير مصنف</span>
+                <strong>${fmt(sum)}</strong>
+              </div>
+              <div class="items-list">
+                ${items.map((item) => `
+                  <div class="item-row">
+                    <div class="item-meta">
+                      <span class="item-title">${escapeHtml(item.title)}</span>
+                      <span class="item-sub">${escapeHtml(item.date || "")}</span>
+                    </div>
+                    <div class="item-actions">
+                      <strong>${fmt(item.amount)}</strong>
+                      <button class="small danger" data-del-expense="${item.id}">×</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `);
+        }
+
+        catsGrid.innerHTML = cards.join("");
+
+        if (editingCategoryId) {
+          const input = catsGrid.querySelector(`[data-cat-input="${editingCategoryId}"]`);
+          if (input) {
+            input.focus();
+            input.select();
+          }
+        }
+      }
+
+      renderCharts(totalIncome, totalExpenses, hasUncategorizedExpenses);
       saveState();
     }
 
-    function renderCharts(totalIncome, totalExpenses) {
+    function renderCharts(totalIncome, totalExpenses, hasUncategorizedExpenses) {
       const maxVal = Math.max(totalIncome, totalExpenses, 1);
       const incPct = Math.round((totalIncome / maxVal) * 100);
       const expPct = Math.round((totalExpenses / maxVal) * 100);
@@ -450,10 +575,22 @@
 
       const catTotals = state.categories.map((c) => ({
         name: c.name,
-        total: state.expenses.filter((e) => e.categoryId === c.id).reduce((s, e) => s + e.amount, 0)
+        total: state.expenses.filter((e) => e.categoryId === c.id).reduce((s, e) => s + Number(e.amount || 0), 0)
       }));
-      const catMax = Math.max(...catTotals.map((c) => c.total), 1);
 
+      if (hasUncategorizedExpenses) {
+        const uncatTotal = state.expenses
+          .filter((e) => !e.categoryId || e.categoryId === UNCATEGORIZED_ID || !state.categories.some((c) => c.id === e.categoryId))
+          .reduce((s, e) => s + Number(e.amount || 0), 0);
+        catTotals.push({ name: "غير مصنف", total: uncatTotal });
+      }
+
+      if (!catTotals.length) {
+        document.getElementById("categoryChart").innerHTML = `<div class="muted">لا توجد فئات بعد.</div>`;
+        return;
+      }
+
+      const catMax = Math.max(...catTotals.map((c) => c.total), 1);
       document.getElementById("categoryChart").innerHTML = catTotals.map((c) => `
         <div style="margin-bottom:10px;">
           <div style="display:flex;justify-content:space-between;font-size:0.85rem;"><span>${escapeHtml(c.name)}</span><span>${fmt(c.total)}</span></div>
@@ -484,9 +621,9 @@
     });
 
     document.getElementById("addCategoryBtn").addEventListener("click", () => {
-      const name = prompt("اسم الفئة الجديدة:");
-      if (!name) return;
-      state.categories.push({ id: crypto.randomUUID(), name: name.trim() });
+      const id = crypto.randomUUID();
+      state.categories.push({ id, name: "فئة جديدة" });
+      editingCategoryId = id;
       render();
     });
 
@@ -494,7 +631,7 @@
       e.preventDefault();
       const title = document.getElementById("expenseTitle").value.trim();
       const amount = Number(document.getElementById("expenseAmount").value);
-      const categoryId = document.getElementById("expenseCategory").value;
+      const categoryId = document.getElementById("expenseCategory").value || UNCATEGORIZED_ID;
       if (!title || !Number.isFinite(amount) || amount <= 0) return;
 
       state.expenses.unshift({
@@ -509,14 +646,44 @@
       render();
     });
 
+    document.addEventListener("keydown", (e) => {
+      const input = e.target.closest("[data-cat-input]");
+      if (!input) return;
+      const catId = input.dataset.catInput;
+      if (e.key === "Enter") {
+        e.preventDefault();
+        commitCategoryRename(catId, input.value);
+      } else if (e.key === "Escape") {
+        editingCategoryId = null;
+        render();
+      }
+    });
+
     document.addEventListener("click", (e) => {
       const incId = e.target.dataset.delIncome;
       const expId = e.target.dataset.delExpense;
+      const editCatId = e.target.dataset.editCat;
+      const saveCatId = e.target.dataset.saveCat;
+      const delCatId = e.target.dataset.delCat;
+
       if (incId) {
         state.incomes = state.incomes.filter((i) => i.id !== incId);
         render();
       } else if (expId) {
         state.expenses = state.expenses.filter((x) => x.id !== expId);
+        render();
+      } else if (editCatId) {
+        editingCategoryId = editCatId;
+        render();
+      } else if (saveCatId) {
+        const input = document.querySelector(`[data-cat-input="${saveCatId}"]`);
+        commitCategoryRename(saveCatId, input ? input.value : "");
+      } else if (delCatId) {
+        state.categories = state.categories.filter((c) => c.id !== delCatId);
+        state.expenses = state.expenses.map((x) =>
+          x.categoryId === delCatId ? { ...x, categoryId: UNCATEGORIZED_ID } : x
+        );
+        if (editingCategoryId === delCatId) editingCategoryId = null;
         render();
       }
     });
@@ -534,6 +701,7 @@
     document.getElementById("resetBtn").addEventListener("click", () => {
       if (!confirm("هل تريد إعادة ضبط جميع البيانات؟")) return;
       state = defaultState();
+      editingCategoryId = null;
       localStorage.removeItem(STORAGE_KEY);
       render();
     });
