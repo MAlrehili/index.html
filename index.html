@@ -131,7 +131,7 @@
       border-color: var(--primary);
     }
 
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     button {
       border: 1px solid var(--border);
@@ -159,6 +159,29 @@
     button.danger { color: var(--danger); border-color: transparent; background: var(--danger-soft); }
     button.success { background: var(--success-soft); color: var(--success); border-color: rgba(5, 150, 105, 0.25); }
     button.small { padding: 6px 11px; font-size: 0.82rem; border-radius: 10px; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      inset-inline-start: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 80;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     .section-label {
       display: flex;
@@ -304,6 +327,9 @@
       </div>
 
       <div class="header-actions">
+        <button id="saveBtn" type="button" class="primary">حفظ البيانات</button>
+        <button id="importBtn" type="button">استيراد JSON</button>
+        <input id="importFileInput" type="file" accept="application/json,.json" hidden />
         <button id="themeBtn" type="button">الوضع الليلي</button>
         <button id="exportBtn" type="button" class="success">تصدير JSON</button>
         <button id="resetBtn" type="button" class="danger">إعادة ضبط</button>
@@ -364,6 +390,8 @@
     </section>
   </div>
 
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
   <script>
     const STORAGE_KEY = "masareef_state_v2";
     const UNCATEGORIZED_ID = "__uncategorized__";
@@ -379,19 +407,53 @@
     });
 
     let editingCategoryId = null;
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function normalizeState(parsed) {
+      const base = defaultState();
+      if (!parsed || typeof parsed !== "object") return base;
+
+      return {
+        currency: typeof parsed.currency === "string" && parsed.currency ? parsed.currency : base.currency,
+        dark: Boolean(parsed.dark),
+        incomes: Array.isArray(parsed.incomes)
+          ? parsed.incomes.map((i) => ({
+              id: i?.id || crypto.randomUUID(),
+              title: String(i?.title || "مصدر دخل").trim(),
+              amount: Math.max(0, Number(i?.amount) || 0)
+            }))
+          : base.incomes,
+        categories: Array.isArray(parsed.categories)
+          ? parsed.categories.map((c) => ({
+              id: c?.id || crypto.randomUUID(),
+              name: String(c?.name || "فئة").trim()
+            }))
+          : [],
+        expenses: Array.isArray(parsed.expenses)
+          ? parsed.expenses.map((e) => ({
+              id: e?.id || crypto.randomUUID(),
+              title: String(e?.title || "مصروف").trim(),
+              amount: Math.max(0, Number(e?.amount) || 0),
+              categoryId: e?.categoryId || UNCATEGORIZED_ID,
+              date: String(e?.date || "")
+            }))
+          : []
+      };
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultState();
-        const parsed = JSON.parse(raw);
-        return {
-          ...defaultState(),
-          ...parsed,
-          incomes: Array.isArray(parsed.incomes) ? parsed.incomes : defaultState().incomes,
-          categories: Array.isArray(parsed.categories) ? parsed.categories : [],
-          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
-        };
+        return normalizeState(JSON.parse(raw));
       } catch {
         return defaultState();
       }
@@ -601,6 +663,32 @@
       `).join("");
     }
 
+    document.getElementById("saveBtn").addEventListener("click", () => {
+      saveState();
+      showToast("تم حفظ البيانات");
+    });
+
+    const importFileInput = document.getElementById("importFileInput");
+    document.getElementById("importBtn").addEventListener("click", () => {
+      importFileInput.value = "";
+      importFileInput.click();
+    });
+
+    importFileInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        state = normalizeState(parsed);
+        editingCategoryId = null;
+        render();
+        showToast("تم استيراد البيانات بنجاح");
+      } catch {
+        showToast("تعذر قراءة ملف JSON");
+      }
+    });
+
     document.getElementById("currencySelect").addEventListener("change", (e) => {
       state.currency = e.target.value;
       render();
@@ -704,6 +792,7 @@
       editingCategoryId = null;
       localStorage.removeItem(STORAGE_KEY);
       render();
+      showToast("تمت إعادة الضبط");
     });
 
     render();
