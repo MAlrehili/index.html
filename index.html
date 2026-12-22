@@ -4,63 +4,125 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>مـصـاريـف</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f6f8fc;
+      --surface: rgba(255, 255, 255, 0.88);
       --card: #ffffff;
-      --soft: #f8fafc;
-      --text: #1e293b;
+      --soft: #f1f5f9;
+      --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
-      --primary: #2563eb;
-      --danger: #dc2626;
-      --success: #16a34a;
-      --radius: 14px;
-      --shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+      --primary: #4f46e5;
+      --primary-2: #06b6d4;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.1);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --warn: #d97706;
+      --radius: 18px;
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --ring: 0 0 0 3px rgba(79, 70, 229, 0.18);
     }
 
     body.dark {
-      --bg: #0b1120;
-      --card: #111827;
+      --bg: #070b14;
+      --surface: rgba(15, 23, 42, 0.84);
+      --card: #0f172a;
       --soft: #1e293b;
-      --text: #f1f5f9;
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #273549;
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      --border: #243247;
+      --primary: #818cf8;
+      --primary-2: #22d3ee;
+      --primary-soft: rgba(129, 140, 248, 0.16);
+      --danger: #fb7185;
+      --danger-soft: rgba(251, 113, 133, 0.14);
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --warn: #fbbf24;
+      --shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.6);
+      --ring: 0 0 0 3px rgba(129, 140, 248, 0.25);
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: var(--bg);
+      font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(900px 420px at 90% -10%, rgba(79, 70, 229, 0.14), transparent 60%),
+        radial-gradient(760px 380px at 5% 0%, rgba(6, 182, 212, 0.12), transparent 60%),
+        var(--bg);
       color: var(--text);
-      padding: 24px 16px 72px;
+      padding: 28px 16px 88px;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .container { max-width: 980px; margin: 0 auto; }
+    .container { max-width: 1040px; margin: 0 auto; }
 
     header.app-header {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 22px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    h1 { margin: 0; font-size: 1.95rem; letter-spacing: 2px; }
+    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .logo-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      box-shadow: 0 8px 18px -6px rgba(79, 70, 229, 0.55);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, var(--text), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
     .currency-select {
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 7px 11px;
-      border-radius: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
       font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
     }
+
+    .currency-select:focus { box-shadow: var(--ring); border-color: var(--primary); }
 
     .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -68,502 +130,71 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
-      padding: 9px 13px;
-      border-radius: 10px;
+      padding: 9px 14px;
+      border-radius: 12px;
       cursor: pointer;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
+      font-family: inherit;
+      transition: transform 0.14s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }
 
-    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    button.danger { color: var(--danger); border-color: rgba(220, 38, 38, 0.35); background: rgba(220, 38, 38, 0.08); }
-    button.success { background: var(--success); color: #fff; border-color: var(--success); }
-    button.small { padding: 6px 10px; font-size: 0.82rem; }
+    button:hover { transform: translateY(-1px); border-color: var(--primary); }
+    button:active { transform: translateY(0); }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px -8px rgba(79, 70, 229, 0.65);
+    }
+
+    button.danger { color: var(--danger); border-color: transparent; background: var(--danger-soft); }
+    button.success { background: var(--success-soft); color: var(--success); border-color: rgba(5, 150, 105, 0.25); }
+    button.small { padding: 6px 11px; font-size: 0.82rem; border-radius: 10px; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 0 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
 
     .income-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 14px;
-      margin-bottom: 16px;
     }
 
-    .box, .category-card, .summary-card, .toolbar {
+    .card, .box, .category-card, .summary-card, .toolbar, .chart-panel {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
     }
 
-    .box { border-right: 6px solid var(--primary); padding: 16px; }
-    .box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .editable-title { font-weight: 700; font-size: 1rem; padding: 4px 8px; min-width: 110px; }
-
-    .emoji-input {
-      width: 52px;
-      text-align: center;
-      font-size: 1.15rem;
-      padding: 4px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--soft);
-      color: var(--text);
+    .box {
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .num-only { font-variant-numeric: tabular-nums; direction: ltr; text-align: left; }
-
-    .amount-input {
-      width: 100%;
-      font-size: 1.35rem;
-      font-weight: 800;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--soft);
-      color: var(--text);
+    .box::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--success), var(--primary-2));
+      opacity: 0.85;
     }
 
-    .summary {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
+    .box-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
 
-    .summary-card { padding: 14px 16px; }
-    .summary-card span { color: var(--muted); font-size: 0.88rem; display: block; }
-    .summary-card strong { font-size: 1.35rem; margin-top: 4px; display: block; }
-
-    .meter-wrap {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .meter-head { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); margin-bottom: 8px; }
-    .meter-track { height: 10px; border-radius: 999px; background: var(--soft); overflow: hidden; border: 1px solid var(--border); }
-    .meter-fill { height: 100%; width: 0%; background: var(--success); }
-
-    .toolbar {
-      padding: 12px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .search-input {
-      flex: 1 1 240px;
-      border: 1px solid var(--border);
-      background: var(--soft);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-    }
-
-    .category-card { border-right: 7px solid var(--primary); padding: 16px; margin-bottom: 16px; }
-    .category-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
-    .category-card.collapsed .sub-list { display: none; }
-    .category-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .category-total { font-weight: 800; font-size: 0.98rem; padding: 6px 12px; border-radius: 999px; background: var(--soft); }
-    .sub-list { display: flex; flex-direction: column; gap: 8px; }
-
-    .sub-row {
-      display: grid;
-      grid-template-columns: 54px 38px 1fr 150px auto;
-      gap: 8px;
-      align-items: center;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-right: 5px solid var(--primary);
-    }
-
-    .sub-name, .sub-amount {
-      padding: 7px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.95rem;
-      width: 100%;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      display: none;
-      z-index: 999;
-    }
-
-    .toast.show { display: flex; align-items: center; gap: 10px; }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      max-width: 820px;
-      width: 100%;
-      max-height: 86vh;
-      overflow: auto;
-      padding: 20px;
-    }
-
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin-top: 10px; }
-    table.review-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    table.review-table th, table.review-table td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: right; white-space: nowrap; }
-    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-
-    @media (max-width: 650px) {
-      .sub-row { grid-template-columns: 1fr 1fr; }
-      .sub-name { grid-column: span 2; }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header class="app-header">
-      <div class="brand">
-        <h1>مـصـاريـف</h1>
-        <select class="currency-select" id="currencySelect" onchange="changeCurrency(this.value)">
-          <option value="ر.س">ر.س</option>
-          <option value="د.إ">د.إ</option>
-          <option value="ر.ق">ر.ق</option>
-          <option value="د.ك">د.ك</option>
-          <option value="$">$</option>
-          <option value="€">€</option>
-        </select>
-      </div>
-      <div class="header-actions">
-        <button class="primary" onclick="addCategory()">+ بند رئيسي جديد</button>
-        <button onclick="toggleTheme()" id="themeBtn">ليلي</button>
-        <button class="success" onclick="triggerExcelUpload()">رفع Excel للمراجعة</button>
-        <button onclick="exportExcel()">تحميل Excel (CSV)</button>
-        <button class="danger" onclick="resetData()">إعادة ضبط</button>
-      </div>
-    </header>
-
-    <input type="file" id="excelUploadInput" accept=".csv,.xls,.xlsx,.htm,.html" style="display:none" onchange="handleExcelUpload(event)" />
-
-    <section class="income-grid" id="incomeSection"></section>
-
-    <section class="summary">
-      <div class="summary-card"><span>إجمالي الدخل</span><strong id="totalIncome" style="color:var(--success)">0</strong></div>
-      <div class="summary-card"><span>إجمالي المصاريف</span><strong id="totalExpenses" style="color:var(--danger)">0</strong></div>
-      <div class="summary-card"><span>المتبقي</span><strong id="remainingBudget">0</strong></div>
-    </section>
-
-    <section class="meter-wrap">
-      <div class="meter-head">
-        <span id="meterLabel">نسبة الصرف من الدخل: 0%</span>
-        <span id="meterStatus">ضمن الميزانية</span>
-      </div>
-      <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
-    </section>
-
-    <div class="toolbar">
-      <input class="search-input" id="searchInput" type="search" placeholder="ابحث عن بند فرعي..." oninput="renderCategories()" />
-      <div style="display:flex; gap:8px;">
-        <button class="small" onclick="setAllCollapsed(false)">فتح الكل</button>
-        <button class="small" onclick="setAllCollapsed(true)">طي الكل</button>
-      </div>
-    </div>
-
-    <section id="categoriesContainer"></section>
-  </div>
-
-  <div class="modal-backdrop" id="reviewModal" onclick="if(event.target===this) closeReviewModal()">
-    <div class="modal">
-      <h3 id="reviewTitle">مراجعة الملف</h3>
-      <p id="reviewSubtitle"></p>
-      <div class="table-wrap"><table class="review-table" id="reviewTable"></table></div>
-      <div class="modal-actions">
-        <button class="primary" onclick="applyImportedRowsToBudget()">اعتماد وتحديث الصفحة</button>
-        <button onclick="closeReviewModal()">إغلاق</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"><span id="toastText"></span></div>
-
-  <script>
-    const STORAGE_KEY = "masareef_budget_v2";
-    const defaultState = {
-      currency: "ر.س",
-      dark: false,
-      incomes: [
-        { id: "base", title: "الدخل الأساسي", amount: 0, color: "#16a34a", emoji: "💼" },
-        { id: "extra", title: "الدخل الإضافي", amount: 0, color: "#0ea5e9", emoji: "✨" }
-      ],
-      categories: [
-        {
-          id: uid(), title: "السكن والفواتير", color: "#2563eb", emoji: "🏠", collapsed: false,
-          items: [{ id: uid(), name: "الإيجار", amount: 0, color: "#3b82f6", emoji: "🔑" }]
-        }
-      ]
-    };
-
-    let state = loadState();
-    let pendingImportedRows = [];
-
-    function uid() { return Math.random().toString(36).slice(2, 9); }
-    function cloneDefault() { return JSON.parse(JSON.stringify(defaultState)); }
-
-    function loadState() {
-      try {
-        const s = localStorage.getItem(STORAGE_KEY);
-        return s ? { ...cloneDefault(), ...JSON.parse(s) } : cloneDefault();
-      } catch { return cloneDefault(); }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateSummary();
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      document.getElementById("toastText").textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 3000);
-    }
-
-    function toggleTheme() { state.dark = !state.dark; saveState(); applyTheme(); }
-    function changeCurrency(val) { state.currency = val; saveState(); renderCategories(); }
-    function applyTheme() {
-      document.body.classList.toggle("dark", !!state.dark);
-      document.getElementById("themeBtn").textContent = state.dark ? "نهاري" : "ليلي";
-      document.getElementById("currencySelect").value = state.currency;
-    }
-
-    function formatNum(n) { return `${Number(n || 0).toLocaleString("ar-SA")} ${state.currency}`; }
-
-    function getTotals() {
-      const totalIncome = state.incomes.reduce((s, i) => s + (Number(i.amount) || 0), 0);
-      const totalExpenses = state.categories.reduce((s, c) => s + c.items.reduce((cs, it) => cs + (Number(it.amount) || 0), 0), 0);
-      return { totalIncome, totalExpenses, remaining: totalIncome - totalExpenses };
-    }
-
-    function render() { applyTheme(); renderIncomes(); renderCategories(); updateSummary(); }
-
-    function renderIncomes() {
-      const wrap = document.getElementById("incomeSection");
-      wrap.innerHTML = "";
-      state.incomes.forEach((inc) => {
-        const box = document.createElement("div");
-        box.className = "box";
-        box.style.borderRightColor = inc.color;
-        box.innerHTML = `
-          <div class="box-top">
-            <div style="display:flex;align-items:center;gap:6px;">
-              <input class="emoji-input" value="${esc(inc.emoji)}" onchange="updateIncome('${inc.id}','emoji',this.value)" />
-              <div class="editable-title" contenteditable="true" onblur="updateIncome('${inc.id}','title',this.textContent.trim())">${esc(inc.title)}</div>
-            </div>
-            <input type="color" value="${inc.color}" oninput="updateIncome('${inc.id}','color',this.value)" />
-          </div>
-          <input class="amount-input num-only" type="text" inputmode="decimal" value="${inc.amount || ""}" placeholder="0"
-            oninput="updateIncome('${inc.id}','amount',parseFloat(this.value.replace(/[^\\d.]/g,''))||0)" />`;
-        wrap.appendChild(box);
-      });
-    }
-
-    function renderCategories() {
-      const container = document.getElementById("categoriesContainer");
-      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
-      container.innerHTML = "";
-      state.categories.forEach((cat) => {
-        const total = cat.items.reduce((s, i) => s + (Number(i.amount) || 0), 0);
-        const items = q ? cat.items.filter((i) => `${i.name} ${i.emoji}`.toLowerCase().includes(q)) : cat.items;
-        if (q && !cat.title.toLowerCase().includes(q) && !items.length) return;
-        const card = document.createElement("div");
-        card.className = `category-card ${cat.collapsed ? "collapsed" : ""}`;
-        card.style.borderRightColor = cat.color;
-        card.innerHTML = `
-          <div class="category-head">
-            <div class="category-left">
-              <button class="small" onclick="toggleCollapse('${cat.id}')">${cat.collapsed ? "◀" : "▼"}</button>
-              <input class="emoji-input" value="${esc(cat.emoji)}" onchange="updateCategory('${cat.id}','emoji',this.value)" />
-              <div class="editable-title" contenteditable="true" onblur="updateCategory('${cat.id}','title',this.textContent.trim())">${esc(cat.title)}</div>
-              <input type="color" value="${cat.color}" oninput="updateCategory('${cat.id}','color',this.value)" />
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="category-total" style="color:${cat.color}">المجموع: ${formatNum(total)}</span>
-              <button class="small primary" onclick="addSubItem('${cat.id}')">+ بند فرعي</button>
-              <button class="small danger" onclick="deleteCategory('${cat.id}')">حذف</button>
-            </div>
-          </div>
-          <div class="sub-list">
-            ${items.map((it) => `
-              <div class="sub-row" style="border-right-color:${it.color}">
-                <input class="emoji-input" value="${esc(it.emoji)}" onchange="updateSubItem('${cat.id}','${it.id}','emoji',this.value)" />
-                <input type="color" value="${it.color}" oninput="updateSubItem('${cat.id}','${it.id}','color',this.value)" />
-                <input class="sub-name" type="text" value="${esc(it.name)}" oninput="updateSubItem('${cat.id}','${it.id}','name',this.value)" />
-                <input class="sub-amount num-only" type="text" inputmode="decimal" value="${it.amount || ""}" placeholder="0"
-                  oninput="updateSubItem('${cat.id}','${it.id}','amount',parseFloat(this.value.replace(/[^\\d.]/g,''))||0)" />
-                <button class="small danger" onclick="deleteSubItem('${cat.id}','${it.id}')">✕</button>
-              </div>`).join("")}
-          </div>`;
-        container.appendChild(card);
-      });
-    }
-
-    function updateIncome(id, f, v) { const x = state.incomes.find((i) => i.id === id); if (x) { x[f] = v; saveState(); if (f === "color") renderIncomes(); } }
-    function addCategory() { state.categories.push({ id: uid(), title: "بند رئيسي جديد", color: "#7c3aed", emoji: "📌", collapsed: false, items: [{ id: uid(), name: "بند فرعي", amount: 0, color: "#8b5cf6", emoji: "🧾" }] }); saveState(); renderCategories(); }
-    function updateCategory(id, f, v) { const c = state.categories.find((x) => x.id === id); if (c) { c[f] = v; saveState(); if (f === "color") renderCategories(); } }
-    function deleteCategory(id) { state.categories = state.categories.filter((c) => c.id !== id); saveState(); renderCategories(); }
-    function toggleCollapse(id) { const c = state.categories.find((x) => x.id === id); if (c) { c.collapsed = !c.collapsed; saveState(); renderCategories(); } }
-    function setAllCollapsed(v) { state.categories.forEach((c) => (c.collapsed = v)); saveState(); renderCategories(); }
-    function addSubItem(id) { const c = state.categories.find((x) => x.id === id); if (c) { c.collapsed = false; c.items.push({ id: uid(), name: "بند فرعي جديد", amount: 0, color: c.color, emoji: "🔹" }); saveState(); renderCategories(); } }
-    function updateSubItem(cid, iid, f, v) { const c = state.categories.find((x) => x.id === cid); const i = c?.items.find((x) => x.id === iid); if (i) { i[f] = v; saveState(); if (f === "color") renderCategories(); } }
-    function deleteSubItem(cid, iid) { const c = state.categories.find((x) => x.id === cid); if (c) { c.items = c.items.filter((x) => x.id !== iid); saveState(); renderCategories(); } }
-
-    function updateSummary() {
-      const { totalIncome, totalExpenses, remaining } = getTotals();
-      document.getElementById("totalIncome").textContent = formatNum(totalIncome);
-      document.getElementById("totalExpenses").textContent = formatNum(totalExpenses);
-      const rem = document.getElementById("remainingBudget");
-      rem.textContent = formatNum(remaining);
-      rem.style.color = remaining >= 0 ? "var(--success)" : "var(--danger)";
-      const ratio = totalIncome > 0 ? (totalExpenses / totalIncome) * 100 : 0;
-      const fill = document.getElementById("meterFill");
-      fill.style.width = `${Math.min(ratio, 100)}%`;
-      fill.style.background = ratio > 100 ? "var(--danger)" : ratio >= 80 ? "#f59e0b" : "var(--success)";
-      document.getElementById("meterLabel").textContent = `نسبة الصرف من الدخل: ${ratio.toFixed(1)}%`;
-      document.getElementById("meterStatus").textContent = totalIncome === 0 ? "أدخل الدخل" : ratio > 100 ? "تجاوزت الميزانية" : "ضمن الميزانية";
-    }
-
-    function triggerExcelUpload() { document.getElementById("excelUploadInput").click(); }
-
-    async function handleExcelUpload(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const ext = (file.name.split(".").pop() || "").toLowerCase();
-
-      if (ext === "xlsx") {
-        showToast("ملفات .xlsx تحتاج حفظها كـ CSV من Excel لفتحها بدون إنترنت");
-        e.target.value = "";
-        return;
-      }
-
-      const text = await file.text();
-      const rows = (ext === "htm" || ext === "html" || text.includes("<table"))
-        ? Array.from(new DOMParser().parseFromString(text, "text/html").querySelectorAll("tr"))
-            .map((tr) => Array.from(tr.querySelectorAll("th,td")).map((td) => td.textContent.trim()))
-        : parseCSV(text);
-
-      pendingImportedRows = rows.filter((r) => r.some((c) => String(c || "").trim() !== ""));
-      if (!pendingImportedRows.length) { showToast("لم يتم العثور على بيانات"); e.target.value = ""; return; }
-
-      document.getElementById("reviewTitle").textContent = `مراجعة: ${file.name}`;
-      document.getElementById("reviewSubtitle").textContent = "معاينة الصفوف المستخرجة من الملف.";
-      const cols = Math.max(...pendingImportedRows.map((r) => r.length));
-      document.getElementById("reviewTable").innerHTML = pendingImportedRows.slice(0, 120).map((r, i) => {
-        const tag = i === 0 ? "th" : "td";
-        return `<tr>${Array.from({ length: cols }, (_, c) => `<${tag}>${esc(r[c] ?? "")}</${tag}>`).join("")}</tr>`;
-      }).join("");
-      document.getElementById("reviewModal").classList.add("open");
-      e.target.value = "";
-    }
-
-    function parseCSV(text) {
-      const clean = text.replace(/^\uFEFF/, "");
-      const sep = clean.split("\n")[0]?.includes(";") ? ";" : ",";
-      return clean.split(/\r?\n/).map((line) => {
-        const out = []; let cur = ""; let q = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
-          else if (ch === sep && !q) { out.push(cur.trim()); cur = ""; }
-          else cur += ch;
-        }
-        out.push(cur.trim());
-        return out;
-      });
-    }
-
-    function closeReviewModal() { document.getElementById("reviewModal").classList.remove("open"); }
-
-    function applyImportedRowsToBudget() {
-      const cats = new Map();
-      const incomes = [];
-      pendingImportedRows.forEach((r, idx) => {
-        if (idx === 0) return;
-        const type = String(r[0] || "").trim();
-        const mainCat = String(r[1] || "بنود مستوردة").trim();
-        const subName = String(r[2] || mainCat).trim();
-        const amount = parseFloat(String(r[3] ?? r[1] ?? 0).replace(/[^\d.-]/g, "")) || 0;
-        if (type.includes("دخل")) incomes.push({ id: uid(), title: mainCat, amount, color: "#16a34a", emoji: "💼" });
-        else if (type.includes("مصروف") || (!type && amount > 0)) {
-          if (!cats.has(mainCat)) cats.set(mainCat, { id: uid(), title: mainCat, color: "#2563eb", emoji: "📥", collapsed: false, items: [] });
-          cats.get(mainCat).items.push({ id: uid(), name: subName, amount, color: "#3b82f6", emoji: "🧾" });
-        }
-      });
-      if (incomes.length) state.incomes = incomes;
-      if (cats.size) state.categories = Array.from(cats.values());
-      saveState(); render(); closeReviewModal(); showToast("تم تحديث الصفحة");
-    }
-
-    function exportExcel() {
-      const { totalIncome, totalExpenses, remaining } = getTotals();
-      const rows = [
-        ["النوع", "البند الرئيسي", "البند الفرعي", "المبلغ", "العملة"],
-        ...state.incomes.map((i) => ["دخل", i.title, "", Number(i.amount) || 0, state.currency]),
-        ...state.categories.flatMap((c) => c.items.map((it) => ["مصروف", c.title, it.name, Number(it.amount) || 0, state.currency])),
-        [],
-        ["الملخص", "إجمالي الدخل", "", totalIncome, state.currency],
-        ["الملخص", "إجمالي المصاريف", "", totalExpenses, state.currency],
-        ["الملخص", "المتبقي", "", remaining, state.currency]
-      ];
-      const csv = "\uFEFF" + rows.map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-      a.download = `masareef-${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
-      showToast("تم تحميل ملف CSV");
-    }
-
-    function resetData() { if (!confirm("إعادة ضبط البيانات؟")) return; state = cloneDefault(); saveState(); render(); }
-    function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
-
-    render();
-  </script>
-</body>
-</html>
+    .editable-title {
+      font-weight: 700;
+      font-size: 1rem;
