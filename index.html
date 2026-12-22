@@ -198,3 +198,519 @@
     .editable-title {
       font-weight: 700;
       font-size: 1rem;
+      padding: 5px 9px;
+      border-radius: 9px;
+      outline: none;
+      transition: background 0.15s ease;
+    }
+
+    .editable-title:hover, .editable-title:focus { background: var(--soft); }
+
+    .num-only { font-variant-numeric: tabular-nums; direction: ltr; text-align: left; }
+
+    .amount-input {
+      width: 100%;
+      font-size: 1.45rem;
+      font-weight: 700;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--soft);
+      color: var(--text);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .amount-input:focus { border-color: var(--primary); box-shadow: var(--ring); background: var(--card); }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+      margin-bottom: 22px;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .summary-card { padding: 16px 18px; }
+    .summary-card span { color: var(--muted); font-size: 0.84rem; font-weight: 600; display: block; }
+    .summary-card strong { font-size: 1.38rem; font-weight: 700; margin-top: 6px; display: block; font-variant-numeric: tabular-nums; }
+
+    .meter-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .meter-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.88rem; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; background: var(--primary-soft); color: var(--primary); }
+    .meter-track { height: 11px; border-radius: 999px; background: var(--soft); overflow: hidden; }
+    .meter-fill { height: 100%; width: 0%; background: var(--success); border-radius: 999px; transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease; }
+
+    .chart-panel {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chart-title { font-size: 0.92rem; font-weight: 700; color: var(--muted); }
+    .chart-body { display: flex; align-items: center; gap: 16px; }
+    .donut-wrap { position: relative; width: 116px; height: 116px; flex-shrink: 0; }
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      pointer-events: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .legend { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; flex: 1; min-width: 0; }
+    .legend li { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.83rem; }
+    .legend-name { display: flex; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+    .toolbar {
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--primary); box-shadow: var(--ring); background: var(--card); }
+
+    .category-card { padding: 18px; margin-bottom: 16px; transition: border-color 0.2s ease; }
+    .category-card:hover { border-color: rgba(79, 70, 229, 0.35); }
+
+    .category-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .category-card.collapsed .category-head { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .category-card.collapsed .sub-list { display: none; }
+
+    .category-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .category-total {
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sub-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .sub-row {
+      display: grid;
+      grid-template-columns: 1fr 170px auto;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: var(--soft);
+      border: 1px solid transparent;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .sub-row:focus-within { border-color: var(--primary); background: var(--card); }
+
+    .sub-name, .sub-amount {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-family: inherit;
+      width: 100%;
+      outline: none;
+    }
+
+    .sub-name:focus, .sub-amount:focus { border-color: var(--primary); }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      background: var(--card);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--text);
+      color: var(--card);
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 999;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.6);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 840px;
+      width: 100%;
+      max-height: 86vh;
+      overflow: auto;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h3 { margin: 0 0 6px; }
+    .modal p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-top: 14px; }
+    table.review-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    table.review-table th, table.review-table td { border-bottom: 1px solid var(--border); padding: 9px 12px; text-align: right; white-space: nowrap; }
+    table.review-table th { background: var(--soft); font-weight: 700; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+    @media (max-width: 860px) {
+      .overview-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 650px) {
+      header.app-header { position: static; }
+      .summary { grid-template-columns: 1fr; }
+      .sub-row { grid-template-columns: 1fr auto; }
+      .sub-name { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-mark">م</div>
+        <h1>مـصـاريـف</h1>
+        <select class="currency-select" id="currencySelect" onchange="changeCurrency(this.value)" aria-label="العملة">
+          <option value="ر.س">ر.س</option>
+          <option value="د.إ">د.إ</option>
+          <option value="ر.ق">ر.ق</option>
+          <option value="د.ك">د.ك</option>
+          <option value="$">$</option>
+          <option value="€">€</option>
+        </select>
+      </div>
+      <div class="header-actions">
+        <button class="primary" onclick="addCategory()">+ بند رئيسي</button>
+        <button onclick="toggleTheme()" id="themeBtn">ليلي</button>
+        <button class="success" onclick="triggerExcelUpload()">استيراد CSV</button>
+        <button onclick="exportExcel()">تصدير CSV</button>
+        <button class="danger" onclick="resetData()">إعادة ضبط</button>
+      </div>
+    </header>
+
+    <input type="file" id="excelUploadInput" accept=".csv,.xls,.xlsx,.htm,.html" style="display:none" onchange="handleExcelUpload(event)" />
+
+    <div class="section-label">
+      <span>مصادر الدخل</span>
+      <span id="incomeCountLabel"></span>
+    </div>
+    <section class="income-grid" id="incomeSection"></section>
+
+    <section class="overview-grid">
+      <div>
+        <section class="summary">
+          <div class="summary-card">
+            <span>إجمالي الدخل</span>
+            <strong id="totalIncome" style="color:var(--success)">0</strong>
+          </div>
+          <div class="summary-card">
+            <span>إجمالي المصاريف</span>
+            <strong id="totalExpenses" style="color:var(--danger)">0</strong>
+          </div>
+          <div class="summary-card">
+            <span>المتبقي</span>
+            <strong id="remainingBudget">0</strong>
+          </div>
+        </section>
+
+        <section class="meter-wrap">
+          <div class="meter-head">
+            <span id="meterLabel">نسبة الصرف من الدخل: 0%</span>
+            <span class="badge" id="meterStatus">أدخل الدخل</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill" id="meterFill"></div></div>
+        </section>
+      </div>
+
+      <aside class="chart-panel">
+        <div class="chart-title">توزيع المصاريف حسب البنود</div>
+        <div class="chart-body">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 120 120" width="116" height="116" id="donutSvg" aria-label="مخطط توزيع المصاريف"></svg>
+            <div class="donut-center" id="donutCenter">0%<br /><span style="color:var(--muted);font-weight:500;">مصاريف</span></div>
+          </div>
+          <ul class="legend" id="chartLegend"></ul>
+        </div>
+      </aside>
+    </section>
+
+    <div class="toolbar">
+      <input class="search-input" id="searchInput" type="search" placeholder="ابحث في البنود الرئيسية أو الفرعية..." oninput="renderCategories()" />
+      <div style="display:flex; gap:8px;">
+        <button class="small" onclick="setAllCollapsed(false)">فتح الكل</button>
+        <button class="small" onclick="setAllCollapsed(true)">طي الكل</button>
+      </div>
+    </div>
+
+    <section id="categoriesContainer"></section>
+  </div>
+
+  <div class="modal-backdrop" id="reviewModal" onclick="if(event.target===this) closeReviewModal()">
+    <div class="modal">
+      <h3 id="reviewTitle">مراجعة الملف</h3>
+      <p id="reviewSubtitle"></p>
+      <div class="table-wrap"><table class="review-table" id="reviewTable"></table></div>
+      <div class="modal-actions">
+        <button class="primary" onclick="applyImportedRowsToBudget()">اعتماد وتحديث الميزانية</button>
+        <button onclick="closeReviewModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><span id="toastText"></span></div>
+
+  <script>
+    const STORAGE_KEY = "masareef_budget_v3";
+    const PALETTE = ["#4f46e5", "#06b6d4", "#10b981", "#f59e0b", "#ec4899", "#8b5cf6", "#64748b"];
+
+    const defaultState = {
+      currency: "ر.س",
+      dark: false,
+      incomes: [
+        { id: "base", title: "الدخل الأساسي", amount: 0 },
+        { id: "extra", title: "الدخل الإضافي", amount: 0 }
+      ],
+      categories: [
+        {
+          id: uid(),
+          title: "السكن والفواتير",
+          collapsed: false,
+          items: [{ id: uid(), name: "الإيجار", amount: 0 }]
+        }
+      ]
+    };
+
+    let state = loadState();
+    let pendingImportedRows = [];
+
+    function uid() { return Math.random().toString(36).slice(2, 9); }
+    function cloneDefault() { return JSON.parse(JSON.stringify(defaultState)); }
+
+    function loadState() {
+      try {
+        const s = localStorage.getItem(STORAGE_KEY);
+        if (!s) return cloneDefault();
+        const parsed = JSON.parse(s);
+        return {
+          currency: parsed.currency || "ر.س",
+          dark: Boolean(parsed.dark),
+          incomes: Array.isArray(parsed.incomes) && parsed.incomes.length ? parsed.incomes : cloneDefault().incomes,
+          categories: Array.isArray(parsed.categories) ? parsed.categories : cloneDefault().categories
+        };
+      } catch {
+        return cloneDefault();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateSummary();
+      renderChart();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function toggleTheme() { state.dark = !state.dark; saveState(); applyTheme(); }
+    function changeCurrency(val) { state.currency = val; saveState(); renderCategories(); }
+
+    function applyTheme() {
+      document.body.classList.toggle("dark", Boolean(state.dark));
+      document.getElementById("themeBtn").textContent = state.dark ? "نهاري" : "ليلي";
+      document.getElementById("currencySelect").value = state.currency;
+    }
+
+    function formatNum(n) {
+      return `${Number(n || 0).toLocaleString("ar-SA")} ${state.currency}`;
+    }
+
+    function getTotals() {
+      const totalIncome = state.incomes.reduce((s, i) => s + (Number(i.amount) || 0), 0);
+      const totalExpenses = state.categories.reduce(
+        (s, c) => s + c.items.reduce((cs, it) => cs + (Number(it.amount) || 0), 0),
+        0
+      );
+      return { totalIncome, totalExpenses, remaining: totalIncome - totalExpenses };
+    }
+
+    function render() {
+      applyTheme();
+      renderIncomes();
+      renderCategories();
+      updateSummary();
+      renderChart();
+    }
+
+    function renderIncomes() {
+      const wrap = document.getElementById("incomeSection");
+      document.getElementById("incomeCountLabel").textContent = `${state.incomes.length} مصادر`;
+      wrap.innerHTML = "";
+      state.incomes.forEach((inc) => {
+        const box = document.createElement("div");
+        box.className = "box";
+        box.innerHTML = `
+          <div class="box-top">
+            <div class="editable-title" contenteditable="true" onblur="updateIncome('${inc.id}','title',this.textContent.trim() || 'دخل')">${esc(inc.title)}</div>
+          </div>
+          <input class="amount-input num-only" type="text" inputmode="decimal" value="${inc.amount || ""}" placeholder="0"
+            oninput="updateIncome('${inc.id}','amount',parseFloat(this.value.replace(/[^\\d.]/g,''))||0)" />`;
+        wrap.appendChild(box);
+      });
+    }
+
+    function renderCategories() {
+      const container = document.getElementById("categoriesContainer");
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      container.innerHTML = "";
+
+      const visibleCats = state.categories.filter((cat) => {
+        const items = q ? cat.items.filter((i) => i.name.toLowerCase().includes(q)) : cat.items;
+        return !q || cat.title.toLowerCase().includes(q) || items.length > 0;
+      });
+
+      if (!visibleCats.length) {
+        container.innerHTML = `<div class="empty-state">لا توجد بنود مطابقة. أضف بنداً رئيسياً جديداً للبدء.</div>`;
+        return;
+      }
+
+      visibleCats.forEach((cat) => {
+        const total = cat.items.reduce((s, i) => s + (Number(i.amount) || 0), 0);
+        const items = q ? cat.items.filter((i) => i.name.toLowerCase().includes(q)) : cat.items;
+
+        const card = document.createElement("div");
+        card.className = `category-card ${cat.collapsed ? "collapsed" : ""}`;
+        card.innerHTML = `
+          <div class="category-head">
+            <div class="category-left">
+              <button class="small" onclick="toggleCollapse('${cat.id}')" aria-label="طي أو فتح البند">${cat.collapsed ? "◀" : "▼"}</button>
+              <div class="editable-title" contenteditable="true" onblur="updateCategory('${cat.id}','title',this.textContent.trim() || 'بند')">${esc(cat.title)}</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="category-total">${formatNum(total)}</span>
+              <button class="small primary" onclick="addSubItem('${cat.id}')">+ بند فرعي</button>
+              <button class="small danger" onclick="deleteCategory('${cat.id}')">حذف</button>
+            </div>
+          </div>
+          <div class="sub-list">
+            ${items.map((it) => `
+              <div class="sub-row">
+                <input class="sub-name" type="text" value="${esc(it.name)}" placeholder="اسم البند الفرعي" oninput="updateSubItem('${cat.id}','${it.id}','name',this.value)" />
+                <input class="sub-amount num-only" type="text" inputmode="decimal" value="${it.amount || ""}" placeholder="0"
+                  oninput="updateSubItem('${cat.id}','${it.id}','amount',parseFloat(this.value.replace(/[^\\d.]/g,''))||0)" />
+                <button class="small danger" onclick="deleteSubItem('${cat.id}','${it.id}')" aria-label="حذف">✕</button>
+              </div>`).join("")}
+          </div>`;
+        container.appendChild(card);
+      });
+    }
+
+    function updateIncome(id, f, v) { const x = state.incomes.find((i) => i.id === id); if (x) { x[f] = v; saveState(); } }
+    function addCategory() {
+      state.categories.push({
+        id: uid(),
+        title: "بند رئيسي جديد",
+        collapsed: false,
+        items: [{ id: uid(), name: "بند فرعي", amount: 0 }]
+      });
+      saveState();
+      renderCategories();
+    }
+    function updateCategory(id, f, v) { const c = state.categories.find((x) => x.id === id); if (c) { c[f] = v; saveState(); } }
+    function deleteCategory(id) { state.categories = state.categories.filter((c) => c.id !== id); saveState(); renderCategories(); }
+    function toggleCollapse(id) { const c = state.categories.find((x) => x.id === id); if (c) { c.collapsed = !c.collapsed; saveState(); renderCategories(); } }
+    function setAllCollapsed(v) { state.categories.forEach((c) => (c.collapsed = v)); saveState(); renderCategories(); }
+    function addSubItem(id) {
+      const c = state.categories.find((x) => x.id === id);
+      if (c) { c.collapsed = false; c.items.push({ id: uid(), name: "بند فرعي جديد", amount: 0 }); saveState(); renderCategories(); }
+    }
+    function updateSubItem(cid, iid, f, v) {
+      const c = state.categories.find((x) => x.id === cid);
+      const i = c?.items.find((x) => x.id === iid);
+      if (i) { i[f] = v; saveState(); }
+    }
+    function deleteSubItem(cid, iid) {
+      const c = state.categories.find((x) => x.id === cid);
+      if (c)
